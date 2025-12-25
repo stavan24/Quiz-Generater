@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Great Quiz Challenge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">QuizGenius</div>
+        <nav class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+    
+    <div class="quiz-container">
+        <h1>The Great Quiz Challenge</h1>
+        <div class="question-counter" id="question-counter"></div>
+        <div class="question-box" id="question">Question will appear here</div>
+        <div class="options-grid" id="options"></div>
+        <div class="controls">
+            <button id="prev" disabled>Previous</button>
+            <button id="next">Next</button>
+            <button id="submit" class="submit-btn" disabled>Submit</button>
+        </div>
+        <div class="result" id="result"></div>
+        <div class="score" id="score"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

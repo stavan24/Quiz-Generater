@@ -1,0 +1,254 @@
+:root {
+    --primary-color: #4a90e2;
+    --secondary-color: #50e3c2;
+    --background-color: #f0f4f8;
+    --card-background: #ffffff;
+    --text-color: #333333;
+    --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-heavy: 0 12px 24px rgba(0, 0, 0, 0.15);
+    --border-radius: 12px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #e3f2fd 0%, #d1e7f9 100%);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- Navigation Bar --- */
+.navbar {
+    width: 100%;
+    background-color: var(--card-background);
+    box-shadow: var(--shadow-light);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.nav-links a {
+    color: var(--text-color);
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 600;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--secondary-color);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* --- Quiz Container --- */
+.quiz-container {
+    width: 100%;
+    max-width: 700px;
+    background: var(--card-background);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-heavy);
+    padding: 35px;
+    transition: transform 0.3s ease-in-out;
+    margin-top: 100px;
+}
+
+.quiz-container:hover {
+    transform: translateY(-8px);
+}
+
+h1 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 25px;
+    font-weight: 700;
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+}
+
+.question-counter {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #888;
+    margin-bottom: 20px;
+}
+
+.question-box {
+    background: linear-gradient(135deg, var(--primary-color), #3b82c4);
+    color: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    transform: perspective(1000px) rotateX(2deg);
+    transition: transform 0.5s ease;
+}
+
+.question-box:hover {
+    transform: perspective(1000px) rotateX(0deg);
+}
+
+.options-grid {
+    display: grid;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.option {
+    background-color: #eef5fc;
+    border: 2px solid transparent;
+    padding: 18px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    color: var(--primary-color);
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.option:hover {
+    background-color: #c4e4ff;
+    border-color: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-3px);
+}
+
+.option.selected {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #fff;
+    box-shadow: var(--shadow-light);
+}
+
+.option.correct {
+    background-color: #2ECC71;
+    border-color: #2ECC71;
+    color: #fff;
+    box-shadow: 0 4px 8px rgba(46, 204, 113, 0.4);
+    animation: pulse 1s infinite;
+}
+
+.option.incorrect {
+    background-color: #E74C3C;
+    border-color: #E74C3C;
+    color: #fff;
+    box-shadow: 0 4px 8px rgba(231, 76, 60, 0.4);
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+button:hover {
+    background: #3b82c4;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+button:disabled {
+    background-color: #b0c4de;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.submit-btn {
+    background: linear-gradient(45deg, var(--secondary-color), #40c0a5);
+}
+
+.submit-btn:hover {
+    background: linear-gradient(45deg, #40c0a5, #36a48d);
+}
+
+.result {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 8px;
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.result.correct {
+    background-color: #E8F8F5;
+    color: #2ECC71;
+}
+
+.result.incorrect {
+    background-color: #FADBD8;
+    color: #E74C3C;
+}
+
+.score {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 20px;
+    display: none;
+    color: var(--text-color);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
